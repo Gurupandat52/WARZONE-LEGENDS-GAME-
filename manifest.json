@@ -1,0 +1,12 @@
+{
+  "name": "Warzone Legends",
+  "short_name": "Warzone",
+  "description": "3D Battle Royale Mobile Game",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#ff8c00",
+  "categories": ["games"],
+  "icons": []
+}

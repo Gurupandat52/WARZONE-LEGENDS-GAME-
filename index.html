@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="screen-orientation" content="landscape">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<title>WARZONE LEGENDS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div id="splash-inner">
+    <div id="splash-title">WARZONE<br><span>LEGENDS</span></div>
+    <div id="splash-sub">MOBILE EDITION</div>
+  </div>
+</div>
+
+<!-- LANDSCAPE PROMPT -->
+<div id="landscape-prompt">
+  <div class="rotate-icon">📱</div>
+  <div>Landscape mode mein rotate karo</div>
+  <div style="font-size:13px;color:#666;font-weight:400">Best gameplay landscape mein hogi</div>
+</div>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen" style="display:none">
+  <div id="loading-content">
+    <h1 class="loading-title">WARZONE LEGENDS</h1>
+    <div id="loading-bar-outer"><div id="loading-bar-fill"></div></div>
+    <div id="loading-text">Initializing...</div>
+    <div id="loading-tip">TIP: Stay in the zone to survive</div>
+  </div>
+</div>
+
+<!-- LOBBY -->
+<div id="lobby" style="display:none">
+  <div id="lobby-bg"></div>
+  <canvas id="lobby-particles"></canvas>
+  <div id="lobby-content">
+    <h1 class="game-title">WARZONE<br><span>LEGENDS</span></h1>
+    <div id="lobby-nav">
+      <button class="nav-btn active" data-mode="br">BATTLE ROYALE</button>
+      <button class="nav-btn" data-mode="tdm">TDM</button>
+      <button id="low-gfx-btn" class="nav-btn">LOW GFX</button>
+      <button id="settings-btn" class="nav-btn">SETTINGS</button>
+    </div>
+    <div id="mode-info">
+      <p id="mode-desc">50 players drop onto an island. Last one standing wins.</p>
+      <div id="mode-options">
+        <button class="mode-opt active" data-squad="solo">SOLO</button>
+        <button class="mode-opt" data-squad="duo">DUO</button>
+        <button class="mode-opt" data-squad="squad">SQUAD</button>
+      </div>
+    </div>
+    <button id="start-btn">START MATCH</button>
+    <div id="install-prompt" style="display:none">
+      <button id="install-btn">INSTALL APP</button>
+    </div>
+    <div id="quality-info"></div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-modal" style="display:none">
+  <div class="modal-content">
+    <h2>SETTINGS</h2>
+    <div class="setting-row"><label>Sensitivity</label><input type="range" id="sensitivity-slider" min="1" max="20" value="8"><span id="sensitivity-val">8</span></div>
+    <div class="setting-row"><label>Graphics</label>
+      <select id="graphics-select"><option value="ultralow">Ultra Low</option><option value="low" selected>Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+    </div>
+    <div class="setting-row"><label>FPS Limit</label>
+      <select id="fps-select"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option></select>
+    </div>
+    <div class="setting-row"><label>Sound</label><input type="range" id="volume-slider" min="0" max="100" value="80"><span id="volume-val">80</span></div>
+    <div class="setting-row"><label>Gyroscope</label><button id="gyro-toggle" class="toggle-btn">OFF</button></div>
+    <div class="setting-row"><label>Vibration</label><button id="vibration-toggle" class="toggle-btn on">ON</button></div>
+    <div class="setting-row"><label>Battery Saver</label><button id="battery-toggle" class="toggle-btn">OFF</button></div>
+    <button id="settings-close">CLOSE</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" style="display:none">
+  <div id="crosshair"><div class="cross-line cross-top"></div><div class="cross-line cross-bot"></div><div class="cross-line cross-left"></div><div class="cross-line cross-right"></div><div class="cross-dot"></div></div>
+  <div id="health-container">
+    <div id="health-bar"><div id="health-fill"></div><span id="health-text">100</span></div>
+    <div id="armor-bar"><div id="armor-fill"></div><span id="armor-icon">🛡</span></div>
+  </div>
+  <div id="weapon-display">
+    <div id="weapon-info"><div id="weapon-name">DEAGLE</div><div id="ammo-display"><span id="ammo-current">30</span><span id="ammo-sep">/</span><span id="ammo-reserve">90</span></div></div>
+    <div id="mag-visual"></div>
+    <div id="weapon-slots"><div class="weapon-slot active" id="slot1">-</div><div class="weapon-slot" id="slot2">-</div></div>
+  </div>
+  <div id="kill-feed"></div>
+  <div id="zone-timer"></div>
+  <div id="alive-count">Alive: <span id="alive-num">50</span></div>
+  <div id="kill-count"><span class="skull-icon">💀</span> <span id="kill-num">0</span></div>
+  <div id="kill-streak" style="display:none"></div>
+  <div id="fps-counter">FPS: 0</div>
+  <div id="minimap"><canvas id="minimap-canvas" width="150" height="150"></canvas><div class="compass-n">N</div><div class="compass-s">S</div><div class="compass-e">E</div><div class="compass-w">W</div></div>
+  <div id="scope-overlay" style="display:none"><div class="scope-cross-h"></div><div class="scope-cross-v"></div><div class="scope-ring"></div></div>
+  <div id="hit-marker" style="display:none"><div class="hm-line hm-tl"></div><div class="hm-line hm-tr"></div><div class="hm-line hm-bl"></div><div class="hm-line hm-br"></div></div>
+  <div id="damage-vignette" style="display:none"></div>
+  <div id="damage-direction" style="display:none"></div>
+  <div id="zone-warning" style="display:none"></div>
+  <div id="kill-banner" style="display:none"></div>
+  <div id="headshot-popup" style="display:none">HEADSHOT</div>
+  <div id="kill-flash" style="display:none"></div>
+  <div id="enemy-health" style="display:none"><div id="enemy-name"></div><div id="enemy-hp-bar"><div id="enemy-hp-fill"></div></div></div>
+  <div id="pickup-hint" style="display:none">[F] Pick up</div>
+</div>
+
+<!-- GAME OVER -->
+<div id="game-over" style="display:none">
+  <h1 id="result-title">WINNER WINNER</h1>
+  <div id="result-stats">
+    <p>Placement: <span id="stat-placement">#1</span></p>
+    <p>Kills: <span id="stat-kills">0</span></p>
+    <p>Damage: <span id="stat-damage">0</span></p>
+    <p>Survival: <span id="stat-time">0:00</span></p>
+  </div>
+  <button id="back-lobby-btn">BACK TO LOBBY</button>
+</div>
+
+<!-- MOBILE CONTROLS -->
+<div id="mobile-controls" style="display:none">
+  <div id="joystick-zone"></div>
+  <div id="right-controls">
+    <button id="fire-btn" class="mobile-btn fire">🔥</button>
+    <button id="aim-btn" class="mobile-btn">🎯</button>
+    <button id="jump-btn" class="mobile-btn">⬆</button>
+    <button id="reload-btn" class="mobile-btn">🔄</button>
+    <button id="crouch-btn" class="mobile-btn">⬇</button>
+  </div>
+  <div id="left-extra">
+    <button id="prone-btn" class="mobile-btn">🦎</button>
+    <button id="sprint-btn" class="mobile-btn">💨</button>
+  </div>
+  <div id="top-mobile">
+    <button id="pickup-btn" class="mobile-btn">📦</button>
+    <button id="grenade-btn" class="mobile-btn">💣</button>
+  </div>
+  <div id="weapon-switch">
+    <button class="wep-sw active" data-slot="0">GUN 1</button>
+    <button class="wep-sw" data-slot="1">GUN 2</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nipplejs@0.10.1/dist/nipplejs.min.js"></script>
+<script src="weapons.js"></script>
+<script src="bots.js"></script>
+<script src="mobile.js"></script>
+<script src="ui.js"></script>
+<script src="game.js"></script>
+<script>
+// PWA Service Worker
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+// PWA Install
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;var ib=document.getElementById('install-prompt');if(ib)ib.style.display='block';});
+var installBtn=document.getElementById('install-btn');
+if(installBtn)installBtn.addEventListener('click',function(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;document.getElementById('install-prompt').style.display='none';}});
+</script>
+</body>
+</html>
