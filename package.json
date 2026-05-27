@@ -1,0 +1,28 @@
+{
+  "name": "warzone-legends",
+  "version": "1.0.0",
+  "description": "3D Battle Royale Mobile Game",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gurupandat52/WARZONE-LEGENDS-GAME-.git"
+  },
+  "keywords": [
+    "game",
+    "battle-royale",
+    "3d",
+    "mobile"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Gurupandat52/WARZONE-LEGENDS-GAME-/issues"
+  },
+  "homepage": "https://github.com/Gurupandat52/WARZONE-LEGENDS-GAME-#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
