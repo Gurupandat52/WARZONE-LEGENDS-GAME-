@@ -174,5 +174,10 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 var installBtn=document.getElementById('install-btn');
 if(installBtn)installBtn.addEventListener('click',function(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;document.getElementById('install-prompt').style.display='none';}});
 </script>
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
